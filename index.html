@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Does Afrah Love Pope?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush: #ffe3ea;
+    --blush-deep: #ffc2d1;
+    --rose: #e8547c;
+    --rose-deep: #c23a5f;
+    --gold: #e8b25e;
+    --cream: #fff7f2;
+    --ink: #5c2a3a;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: radial-gradient(circle at 30% 20%, #fff0f4 0%, var(--blush) 45%, var(--blush-deep) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* floating hearts background */
+  .heart-field {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .drift {
+    position: absolute;
+    bottom: -60px;
+    opacity: 0.55;
+    animation: float linear infinite;
+    color: var(--rose);
+    filter: drop-shadow(0 2px 6px rgba(232,84,124,0.25));
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+  }
+
+  .card {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 247, 242, 0.75);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 32px;
+    padding: 56px 48px 64px;
+    max-width: 620px;
+    width: 90%;
+    text-align: center;
+    box-shadow:
+      0 30px 60px -20px rgba(194, 58, 95, 0.35),
+      0 0 0 1px rgba(255,255,255,0.4) inset;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    font-weight: 700;
+    opacity: 0.75;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(30px, 5vw, 46px);
+    color: var(--ink);
+    margin: 0 0 8px;
+    line-height: 1.15;
+  }
+
+  h1 .name {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--rose-deep);
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .subtitle {
+    color: #8a5063;
+    font-size: 15px;
+    margin-bottom: 44px;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  .arena {
+    position: relative;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  button {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    user-select: none;
+  }
+
+  #yesBtn {
+    background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+    color: #fff7f2;
+    padding: 18px 34px;
+    font-size: 18px;
+    box-shadow: 0 12px 24px -8px rgba(194, 58, 95, 0.55);
+    position: relative;
+    z-index: 3;
+  }
+
+  #yesBtn:hover {
+    transform: translateY(-2px) scale(1.03);
+  }
+
+  #yesBtn .spark {
+    font-size: 1.1em;
+  }
+
+  #noBtn {
+    background: #fff;
+    color: var(--rose-deep);
+    border: 2px solid var(--blush-deep);
+    padding: 18px 34px;
+    font-size: 18px;
+    position: relative;
+    z-index: 3;
+    box-shadow: 0 8px 18px -8px rgba(194,58,95,0.25);
+  }
+
+  .caption {
+    margin-top: 28px;
+    font-size: 14px;
+    color: #a5677c;
+    min-height: 20px;
+    font-weight: 600;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    transition: opacity 0.3s ease;
+  }
+
+  .heart-icon {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+  }
+
+  .crown {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    font-size: 22px;
+    transition: transform 0.3s ease;
+  }
+
+  #yesBtn.crowned .crown {
+    transform: translateX(-50%) scale(1);
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 40px 22px 56px; }
+    .arena { height: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="heart-field" id="heartField"></div>
+
+<div class="card">
+  <div class="eyebrow">A question of the heart</div>
+  <h1>Does <span class="name">Afrah</span><br>love <span class="name">Pope</span>?</h1>
+  <div class="subtitle">choose wisely, Afrah 💌</div>
+
+  <div class="arena" id="arena">
+    <button id="yesBtn" onclick="chooseYes()">
+      <span class="crown">👑</span>
+      <span class="spark">💖</span>
+      <span id="yesLabel">Yes</span>
+    </button>
+    <button id="noBtn" onmouseover="dodge()" onclick="dodge(); return false;" ontouchstart="dodge()">
+      <span>🙅</span>
+      <span id="noLabel">No</span>
+    </button>
+  </div>
+
+  <div class="caption" id="caption">the heart already knows the answer...</div>
+</div>
+
+<script>
+const arena = document.getElementById('arena');
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const caption = document.getElementById('caption');
+
+let yesScale = 1;
+let noScale = 1;
+let dodgeCount = 0;
+
+const captions = [
+  "the heart already knows the answer...",
+  "nice try 😌",
+  "the 'no' is shy today",
+  "it's getting harder to say no, literally",
+  "Pope is smiling somewhere 😊",
+  "the universe is nudging you towards yes",
+  "at this point, just say yes 💍",
+  "'no' has officially left the building"
+];
+
+function setCaption(i) {
+  caption.style.opacity = 0;
+  setTimeout(() => {
+    caption.textContent = captions[Math.min(i, captions.length - 1)];
+    caption.style.opacity = 1;
+  }, 150);
+}
+
+function growYes() {
+  yesScale = Math.min(yesScale + 0.14, 2.6);
+  yesBtn.style.transform = `scale(${yesScale})`;
+  if (yesScale > 1.5) yesBtn.classList.add('crowned');
+}
+
+function shrinkNo() {
+  noScale = Math.max(noScale - 0.11, 0.35);
+  noBtn.style.setProperty('--s', noScale);
+}
+
+function randomPositionWithin(container, btn) {
+  const cRect = container.getBoundingClientRect();
+  const bRect = btn.getBoundingClientRect();
+  const maxX = cRect.width - bRect.width;
+  const maxY = cRect.height - bRect.height;
+  const x = Math.max(0, Math.random() * maxX);
+  const y = Math.max(0, Math.random() * maxY);
+  return { x, y };
+}
+
+let noIsAbsolute = false;
+
+function anchorNoButtonInPlace() {
+  // capture current position relative to arena before switching to absolute,
+  // so the button doesn't jump on the very first dodge
+  const arenaRect = arena.getBoundingClientRect();
+  const noRect = noBtn.getBoundingClientRect();
+  const x = noRect.left - arenaRect.left;
+  const y = noRect.top - arenaRect.top;
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+  noIsAbsolute = true;
+}
+
+function dodge() {
+  dodgeCount++;
+  growYes();
+  shrinkNo();
+  setCaption(dodgeCount);
+
+  if (!noIsAbsolute) {
+    anchorNoButtonInPlace();
+  }
+
+  const { x, y } = randomPositionWithin(arena, noBtn);
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+  noBtn.style.transform = `scale(${noScale})`;
+
+  // shrink label text slightly at extreme smallness by fading opacity of "No" word
+  const noLabel = document.getElementById('noLabel');
+  noLabel.style.opacity = Math.max(noScale, 0.4);
+}
+
+function chooseYes() {
+  document.querySelector('.card').innerHTML = `
+    <div class="eyebrow">Verdict</div>
+    <h1>Yes, <span class="name">Afrah</span><br>loves <span class="name">Pope</span> 💍</h1>
+    <div class="subtitle" style="font-size:16px; margin-top: 18px;">and everyone always knew it 💖</div>
+  `;
+}
+
+// floating hearts background generator
+const heartField = document.getElementById('heartField');
+const heartChars = ['❤','💕','💗','💖','🌸'];
+function spawnHeart() {
+  const el = document.createElement('span');
+  el.className = 'drift';
+  el.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+  const size = 14 + Math.random() * 22;
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.fontSize = size + 'px';
+  const duration = 8 + Math.random() * 10;
+  el.style.animationDuration = duration + 's';
+  heartField.appendChild(el);
+  setTimeout(() => el.remove(), duration * 1000 + 500);
+}
+setInterval(spawnHeart, 500);
+for (let i = 0; i < 10; i++) setTimeout(spawnHeart, i * 300);
+</script>
+
+</body>
+</html>
